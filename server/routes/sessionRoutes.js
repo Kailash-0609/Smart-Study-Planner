@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const c = require('../controllers/sessionController');
+router.use(require('../middleware/auth'));
+router.get('/active', c.active);
+router.post('/start', c.start);
+router.put('/:id/pause', c.pause);
+router.put('/:id/resume', c.resume);
+router.put('/:id/stop', c.stop);
+router.route('/').get(c.list);
+router.delete('/:id', c.remove);
+module.exports = router;
